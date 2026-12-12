@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "tr7zw Protective License"
-issueTrackerURL = "https://github.com/DomiIRL/Remember-My-Recipe-Book/issues"
+issueTrackerURL = "https://github.com/DomiIRL/RememberMyRecipeBook/issues"
 
 [[mods]]
 modId = "remember_recipe_book"
