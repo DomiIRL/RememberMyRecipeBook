@@ -13,7 +13,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Map;
 import java.util.WeakHashMap;
-import java.util.stream.Stream;
 
 public final class ServerStateStore {
 
@@ -23,8 +22,6 @@ public final class ServerStateStore {
 	public static final int MAX_BYTES = 32000;
 
 	private static final long MIN_SAVE_INTERVAL_MS = 5000;
-	// Offline-mode servers mint a new UUID per name, so the folder would grow with every fake login
-	private static final int MAX_FILES = 10000;
 	// Weak keys: an entry is dropped together with the disconnected player's object
 	private static final Map<ServerPlayer, Long> LAST_SAVE = new WeakHashMap<>();
 
@@ -71,11 +68,7 @@ public final class ServerStateStore {
 		Path path = file(player);
 		Path temporary = path.resolveSibling(path.getFileName() + ".tmp");
 		try {
-			if (Files.isRegularFile(path)) {
-				if (json.equals(Files.readString(path, StandardCharsets.UTF_8))) {
-					return;
-				}
-			} else if (countFiles(path.getParent()) >= MAX_FILES) {
+			if (Files.isRegularFile(path) && json.equals(Files.readString(path, StandardCharsets.UTF_8))) {
 				return;
 			}
 			Files.createDirectories(path.getParent());
@@ -87,15 +80,6 @@ public final class ServerStateStore {
 			}
 		} catch (IOException exception) {
 			LOGGER.error("Couldn't save {}", path, exception);
-		}
-	}
-
-	private static long countFiles(Path folder) throws IOException {
-		if (!Files.isDirectory(folder)) {
-			return 0;
-		}
-		try (Stream<Path> files = Files.list(folder)) {
-			return files.count();
 		}
 	}
 
