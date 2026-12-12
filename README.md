@@ -1,9 +1,27 @@
-# Fabric Example Mod
+# Remember my Recipe Book
 
-## Setup
+A client-side mod that makes the recipe book remember where you left it.
 
-For setup instructions please see the [fabric wiki page](https://fabricmc.net/wiki/tutorial:setup) that relates to the IDE that you are using.
+## Features
 
-## License
+*   Every recipe book reopens on the tab, page and search you had last
+*   History tab with the recipes you crafted recently _(shift-click an entry to remove it; optionally it only reorders the next time you open the book)_
+*   Small x in the search box to clear it, Up/Down in the search box for earlier searches
+*   Key to open and close the recipe book (R by default)
+*   Key to repeat the last recipe (Space by default, on versions before 1.21.2; newer versions have this built in)
+*   Choose per workstation whether the book starts open, closed or as you left it
+*   Stonecutter remembers the recipe you picked for each block, the loom remembers your last pattern (from 1.19)
+*   Saved per server and world, or once for everything
+*   Config screen through [ModMenu](https://modrinth.com/mod/modmenu) on Fabric and the mods list on Forge and NeoForge
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+## Versions
+
+| Minecraft | Fabric | NeoForge | Forge |
+|---|:-:|:-:|:-:|
+| 26.4, 26.3, 26.2, 26.1.2 | ✓ | ✓ | ✓ |
+| 1.21.11, 1.21.10, 1.21.8, 1.21.5, 1.21.4, 1.21.1 | ✓ | ✓ | ✓ |
+| 1.20.6 | ✓ | ✓ | ✓ |
+| 1.20.4 | ✓ | ✓ | |
+| 1.20.1, 1.19.2, 1.18.2 | ✓ | | ✓ |
+
+No Fabric API needed.

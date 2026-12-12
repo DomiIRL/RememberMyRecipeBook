@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "Remember my Recipe Book resources",
+    ${pack_format}
+  }
+}

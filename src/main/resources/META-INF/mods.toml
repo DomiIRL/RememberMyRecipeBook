@@ -1,0 +1,21 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "tr7zw Protective License"
+issueTrackerURL = "https://github.com/DomiIRL/Remember-My-Recipe-Book/issues"
+
+[[mods]]
+modId = "remember_recipe_book"
+version = "${version}"
+displayName = "Remember my Recipe Book"
+# A client-only mod: a server without it and a client with it can connect
+displayTest = "IGNORE_SERVER_VERSION"
+authors = "DomiIRL"
+description = "Remembers the tab, page and search of each recipe book, adds a history tab, a clear button for the search and keys to open the book and repeat the last recipe"
+logoFile = "assets/remember_recipe_book/icon.png"
+
+[[dependencies.remember_recipe_book]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"

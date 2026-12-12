@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.svrt.domiirl.recipebook.mixin",
+  "plugin": "dev.svrt.domiirl.recipebook.mixin.RememberRecipeBookMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MultiPlayerGameModeMixin",
+    "RecipeBookComponentMixin",
+    "accessor.ImageButtonAccessor",
+    "accessor.RecipeBookPageAccessor",
+    "cache.PauseScreenMixin",
+    "cache.RecipeManagerMixin",
+    "keybind.AbstractContainerScreenMixin",
+    "keybind.OptionsMixin",
+    "keybind.ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
