@@ -1,7 +1,7 @@
 # Prints the build and upload jobs of a publish run as GitHub step outputs: every node:platform pair whose jar is not
 # on that site yet, so publishing the same mod.version again only uploads the nodes added since.
 # Usage: publish_jobs.py <mod.version> [node:platform ...]   (pairs given: exactly those, nothing skipped)
-import json, os, subprocess, sys, tomllib, urllib.request
+import json, os, subprocess, sys, tomllib, urllib.error, urllib.request
 
 # Empty until the projects exist; then a publish run stops here instead of uploading anywhere
 _MOD = tomllib.load(open(os.path.join(os.path.dirname(__file__), "..", "stonecutter.properties.toml"), "rb"))["mod"]
@@ -28,9 +28,15 @@ def curseforge_files():
 
 
 def modrinth_versions():
-    # A project that is a draft or still under review answers 404 to anonymous requests, so ask as the owner
+    # A draft or a project under review answers 404 to a token without PROJECT_READ, which the upload token lacks;
+    # treated as no versions, so the first release of a new project uploads everything
     headers = {"Authorization": os.environ["MODRINTH_TOKEN"]}
-    return {v["version_number"] for v in get(f"https://api.modrinth.com/v2/project/{MODRINTH_PROJECT}/version", headers)}
+    try:
+        return {v["version_number"] for v in get(f"https://api.modrinth.com/v2/project/{MODRINTH_PROJECT}/version", headers)}
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        return set()
 
 
 def missing(nodes, version, on_curseforge, on_modrinth):
