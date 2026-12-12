@@ -419,7 +419,8 @@ public abstract class RecipeBookComponentMixin implements RecipeBookAccess {
 	//? if >=1.21.2 {
 	@Redirect(method = "updateCollections", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientRecipeBook;getCollection(Lnet/minecraft/world/item/crafting/ExtendedRecipeBookCategory;)Ljava/util/List;"))
 	public List<RecipeCollection> renderMixin(ClientRecipeBook instance, ExtendedRecipeBookCategory category) {
-		if (isHistoryTab()) {
+		RememberRecipeBookMod.historyTabShown = isHistoryTab();
+		if (RememberRecipeBookMod.historyTabShown) {
 			return Lists.newArrayList(RecipeCacheConfig.getHistory(shownHistory, instance.getCollection(category)));
 		}
 		return instance.getCollection(category);
@@ -427,7 +428,8 @@ public abstract class RecipeBookComponentMixin implements RecipeBookAccess {
 	//?} else {
 	/*@Redirect(method = "updateCollections", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/ClientRecipeBook;getCollection(Lnet/minecraft/client/RecipeBookCategories;)Ljava/util/List;"))
 	public List<RecipeCollection> renderMixin(ClientRecipeBook instance, RecipeBookCategories recipeBookCategories) {
-		if (isHistoryTab()) {
+		RememberRecipeBookMod.historyTabShown = isHistoryTab();
+		if (RememberRecipeBookMod.historyTabShown) {
 			List<RecipeCollection> history = RecipeCacheConfig.getHistory(shownHistory, instance.getCollection(recipeBookCategories));
 			for (RecipeCollection recipeCollection : history) {
 				recipeCollection.updateKnownRecipes(book);

@@ -2,6 +2,7 @@
 	"key.remember_recipe_book.recipebook": "Rezeptbuch öffnen/schließen",
 	"key.remember_recipe_book.repeat_recipe": "Letztes Rezept wiederholen",
 	"remember_recipe_book.history": "Verlauf",
+	"remember_recipe_book.history.remove_hint": "Shift-Klick entfernt den Eintrag aus dem Verlauf",
 	"remember_recipe_book.options": "Remember my Recipe Book",
 	"remember_recipe_book.options.per_server": "Pro Server speichern",
 	"remember_recipe_book.tooltip.per_server": "Jeder Server und jede Einzelspielerwelt bekommt einen eigenen Verlauf und merkt sich das Rezeptbuch für sich. Ausgeschaltet teilen sich alle denselben.",

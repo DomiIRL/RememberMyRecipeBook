@@ -17,6 +17,8 @@ public class RememberRecipeBookMod {
 
 	public static final String MOD_ID = "remember_recipe_book";
 	public static final Map<RecipeBookType, RecipeBookCache> BOOK_CACHE = new HashMap<>();
+	// Set by the open recipe book, read by the recipe buttons' tooltips, which cannot reach their book
+	public static boolean historyTabShown;
 
 	//? if >=1.21.9 {
 	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.INVENTORY;

@@ -2,6 +2,7 @@
 	"key.remember_recipe_book.recipebook": "Open/Close Recipe Book",
 	"key.remember_recipe_book.repeat_recipe": "Repeat Last Recipe",
 	"remember_recipe_book.history": "History",
+	"remember_recipe_book.history.remove_hint": "Shift-click to remove from history",
 	"remember_recipe_book.options": "Remember my Recipe Book",
 	"remember_recipe_book.options.per_server": "Save per Server",
 	"remember_recipe_book.tooltip.per_server": "Keeps a separate history and book state for every server and singleplayer world. Turn it off to share one between all of them.",
