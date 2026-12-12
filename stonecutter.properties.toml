@@ -4,7 +4,7 @@ mod.group = "dev.svrt.domiirl"
 mod.archives_name = "RememberMyRecipeBook"
 # The projects do not exist yet: publishing fails until both are set
 mod.modrinth_id = "hBNltg4x"
-mod.curseforge_id = ""
+mod.curseforge_id = "1869735"
 
 deps.fabric_loader = "0.19.5"
 loomx.loom_version = "1.18.4"
