@@ -5,6 +5,7 @@ import com.google.gson.*;
 import dev.svrt.domiirl.recipebook.config.RecipeBookOptions;
 import dev.svrt.domiirl.recipebook.config.options.IOption;
 import dev.svrt.domiirl.recipebook.sync.ClientStateSync;
+import dev.svrt.domiirl.recipebook.sync.JsonGuard;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.ServerData;
@@ -39,6 +40,7 @@ import java.util.*;
 public class RecipeCacheConfig {
 
 	public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static final Gson GSON_COMPACT = new Gson();
 	public static final int HISTORY_SIZE = 4 * 5;
 	public static final int SEARCH_HISTORY_SIZE = 20;
 
@@ -51,6 +53,9 @@ public class RecipeCacheConfig {
 	private static String loadedScope;
 	// State the server sent before the recipe book switched to its scope
 	private static JsonObject pendingServerState;
+	// Epoch millis of the last local change to the loaded scope, and its content at that moment
+	private static long savedAt;
+	private static String savedContent;
 	private static String pendingServerScope;
 
 	public static File getConfigFile() {
@@ -128,11 +133,15 @@ public class RecipeCacheConfig {
 		if (loadedScope != null) {
 			saveCache();
 		}
-		readScope(scope.equals(pendingServerScope) ? pendingServerState : scopeObject(scope));
+		JsonObject received = scope.equals(pendingServerScope) ? pendingServerState : null;
+		readScope(received != null ? received : scopeObject(scope));
 		pendingServerState = null;
 		pendingServerScope = null;
 		loadedScope = scope;
 		ClientStateSync.forgetSent();
+		if (received != null) {
+			ClientStateSync.markSent(GSON_COMPACT.toJson(received));
+		}
 	}
 
 	public static void receiveServerState(String json) {
@@ -140,17 +149,31 @@ public class RecipeCacheConfig {
 		if (scope == null) {
 			return;
 		}
-		JsonObject state;
-		try {
-			state = JsonParser.parseString(json).getAsJsonObject();
-		} catch (Exception exception) {
+		JsonObject state = JsonGuard.parseObject(json);
+		if (state == null) {
 			return;
 		}
-		if (scope.equals(loadedScope)) {
+		boolean loaded = scope.equals(loadedScope);
+		JsonObject local = loaded ? null : scopeObject(scope);
+		if (timestamp(state) <= (loaded ? savedAt : timestamp(local))) {
+			ClientStateSync.upload(GSON_COMPACT.toJson(loaded ? scopeWithTimestamp() : local));
+			return;
+		}
+		if (loaded) {
 			readScope(state);
+			ClientStateSync.markSent(GSON_COMPACT.toJson(state));
 		} else {
 			pendingServerState = state;
 			pendingServerScope = scope;
+		}
+	}
+
+	private static long timestamp(JsonObject scope) {
+		JsonElement element = scope == null ? null : scope.get("savedAt");
+		try {
+			return element == null ? 0 : element.getAsLong();
+		} catch (Exception exception) {
+			return 0;
 		}
 	}
 
@@ -159,7 +182,9 @@ public class RecipeCacheConfig {
 		SEARCH_HISTORY.clear();
 		STONECUTTER.clear();
 		loomPattern = null;
+		savedAt = timestamp(json);
 		if (json == null) {
+			savedContent = GSON_COMPACT.toJson(writeScope());
 			return;
 		}
 
@@ -199,6 +224,18 @@ public class RecipeCacheConfig {
 		} catch (Exception exception) {
 			exception.printStackTrace();
 		}
+		savedContent = GSON_COMPACT.toJson(writeScope());
+	}
+
+	private static JsonObject scopeWithTimestamp() {
+		JsonObject scope = writeScope();
+		String content = GSON_COMPACT.toJson(scope);
+		if (!content.equals(savedContent)) {
+			savedContent = content;
+			savedAt = System.currentTimeMillis();
+		}
+		scope.addProperty("savedAt", savedAt);
+		return scope;
 	}
 
 	private static JsonObject writeScope() {
@@ -240,11 +277,11 @@ public class RecipeCacheConfig {
 		}
 		root.add("options", options);
 		if (loadedScope != null) {
-			JsonObject scope = writeScope();
+			JsonObject scope = scopeWithTimestamp();
 			scopes().add(loadedScope, scope);
 			// switchScope saves the previous scope while the next connection is already up
 			if (loadedScope.equals(currentScope())) {
-				ClientStateSync.upload(new Gson().toJson(scope));
+				ClientStateSync.upload(GSON_COMPACT.toJson(scope));
 			}
 		}
 

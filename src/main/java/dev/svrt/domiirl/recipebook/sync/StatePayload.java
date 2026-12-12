@@ -11,7 +11,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 *///?}
 
-// One JSON string each way: the client uploads its saved state, the server sends back what it stored for the player
 //? if >=1.20.5 || neoforge {
 public record StatePayload(String json) implements CustomPacketPayload {
 //?} else {

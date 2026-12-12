@@ -36,6 +36,7 @@ public class RememberRecipeBookNeoForge {
 	}
 
 	// Optional, so vanilla clients and servers still connect
+	// The "1" must never change: a version mismatch disconnects players when both sides have the mod; put a version in the JSON instead
 	//? if >=1.21.6 {
 	private static void registerPayloads(RegisterPayloadHandlersEvent event) {
 		event.registrar("1").optional().playBidirectional(StatePayload.TYPE, StatePayload.CODEC,

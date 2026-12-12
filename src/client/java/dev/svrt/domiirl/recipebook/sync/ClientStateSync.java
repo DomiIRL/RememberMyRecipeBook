@@ -42,6 +42,10 @@ public final class ClientStateSync {
 		lastSent = null;
 	}
 
+	public static void markSent(String json) {
+		lastSent = json;
+	}
+
 	public static void upload(String json) {
 		if (!enabled() || json.equals(lastSent) || json.getBytes(StandardCharsets.UTF_8).length > ServerStateStore.MAX_BYTES) {
 			return;
