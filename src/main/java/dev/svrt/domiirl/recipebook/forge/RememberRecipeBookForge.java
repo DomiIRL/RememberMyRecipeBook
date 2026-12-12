@@ -26,9 +26,10 @@ import net.minecraftforge.network.simple.SimpleChannel;
 @Mod(RememberRecipeBookMod.MOD_ID)
 public class RememberRecipeBookForge {
 
-	// Optional on both sides, so vanilla clients and servers still connect
+	// Optional on both sides, so vanilla clients and servers still connect.
+	// optional() snapshots the accepted version, so networkProtocolVersion has to come first
 	//? if >=1.20.6 {
-	public static final SimpleChannel CHANNEL = ChannelBuilder.named(StatePayload.ID).optional().networkProtocolVersion(1).simpleChannel()
+	public static final SimpleChannel CHANNEL = ChannelBuilder.named(StatePayload.ID).networkProtocolVersion(1).optional().simpleChannel()
 			.messageBuilder(StatePayload.class)
 			.encoder((payload, buf) -> buf.writeUtf(payload.json()))
 			.decoder(buf -> new StatePayload(buf.readUtf()))
