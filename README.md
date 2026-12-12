@@ -1,6 +1,6 @@
 # Remember my Recipe Book
 
-A client-side mod that makes the recipe book remember where you left it.
+A mod that makes the recipe book remember where you left it. It is made for the client; the server can have it too, but does not need it.
 
 ## Features
 
@@ -12,6 +12,7 @@ A client-side mod that makes the recipe book remember where you left it.
 *   Choose per workstation whether the book starts open, closed or as you left it
 *   Stonecutter remembers the recipe you picked for each block, the loom remembers your last pattern (from 1.19)
 *   Saved per server and world, or once for everything
+*   If the server has the mod as well, it keeps each player's saved state, so it follows you to another computer. "Save only on this Computer" keeps it local. Without the mod on the server everything stays on your computer, and players without the mod can still join a server that has it
 *   Config screen through [ModMenu](https://modrinth.com/mod/modmenu) on Fabric and the mods list on Forge and NeoForge
 
 ## Versions
@@ -24,4 +25,4 @@ A client-side mod that makes the recipe book remember where you left it.
 | 1.20.4 | ✓ | ✓ | |
 | 1.20.1, 1.19.2, 1.18.2 | ✓ | | ✓ |
 
-No Fabric API needed.
+On Fabric it needs [Fabric API](https://modrinth.com/mod/fabric-api).

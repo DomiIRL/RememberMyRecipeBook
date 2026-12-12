@@ -16,8 +16,14 @@
   "license": "tr7zw Protective License",
   "icon": "assets/remember_recipe_book/icon.png",
 
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
+    "main": [
+      "dev.svrt.domiirl.recipebook.fabric.RememberRecipeBookFabric"
+    ],
+    "client": [
+      "dev.svrt.domiirl.recipebook.fabric.RememberRecipeBookFabricClient"
+    ],
     "modmenu": [
       "dev.svrt.domiirl.recipebook.fabric.RememberRecipeBookModMenu"
     ]
@@ -26,7 +32,8 @@
     "remember_recipe_book.mixins.json"
   ],
   "depends": {
-    "minecraft": "${minecraft}"
+    "minecraft": "${minecraft}",
+    "fabric-api": "*"
   },
   "suggests": {
     "modmenu": "*"

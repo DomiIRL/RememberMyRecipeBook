@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import com.google.gson.*;
 import dev.svrt.domiirl.recipebook.config.RecipeBookOptions;
 import dev.svrt.domiirl.recipebook.config.options.IOption;
+import dev.svrt.domiirl.recipebook.sync.ClientStateSync;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.recipebook.RecipeCollection;
 import net.minecraft.client.multiplayer.ServerData;
@@ -48,6 +49,9 @@ public class RecipeCacheConfig {
 
 	private static JsonObject root;
 	private static String loadedScope;
+	// State the server sent before the recipe book switched to its scope
+	private static JsonObject pendingServerState;
+	private static String pendingServerScope;
 
 	public static File getConfigFile() {
 		return new File(new File(Minecraft.getInstance().gameDirectory, "config"), RememberRecipeBookMod.MOD_ID + ".json");
@@ -124,8 +128,30 @@ public class RecipeCacheConfig {
 		if (loadedScope != null) {
 			saveCache();
 		}
-		readScope(scopeObject(scope));
+		readScope(scope.equals(pendingServerScope) ? pendingServerState : scopeObject(scope));
+		pendingServerState = null;
+		pendingServerScope = null;
 		loadedScope = scope;
+		ClientStateSync.forgetSent();
+	}
+
+	public static void receiveServerState(String json) {
+		String scope = currentScope();
+		if (scope == null) {
+			return;
+		}
+		JsonObject state;
+		try {
+			state = JsonParser.parseString(json).getAsJsonObject();
+		} catch (Exception exception) {
+			return;
+		}
+		if (scope.equals(loadedScope)) {
+			readScope(state);
+		} else {
+			pendingServerState = state;
+			pendingServerScope = scope;
+		}
 	}
 
 	private static void readScope(JsonObject json) {
@@ -214,7 +240,12 @@ public class RecipeCacheConfig {
 		}
 		root.add("options", options);
 		if (loadedScope != null) {
-			scopes().add(loadedScope, writeScope());
+			JsonObject scope = writeScope();
+			scopes().add(loadedScope, scope);
+			// switchScope saves the previous scope while the next connection is already up
+			if (loadedScope.equals(currentScope())) {
+				ClientStateSync.upload(new Gson().toJson(scope));
+			}
 		}
 
 		File file = getConfigFile();

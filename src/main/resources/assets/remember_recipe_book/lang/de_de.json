@@ -6,6 +6,8 @@
 	"remember_recipe_book.options": "Remember my Recipe Book",
 	"remember_recipe_book.options.per_server": "Pro Server speichern",
 	"remember_recipe_book.tooltip.per_server": "Jeder Server und jede Einzelspielerwelt bekommt einen eigenen Verlauf und merkt sich das Rezeptbuch für sich. Ausgeschaltet teilen sich alle denselben.",
+	"remember_recipe_book.options.local_only": "Nur auf diesem Computer speichern",
+	"remember_recipe_book.tooltip.local_only": "Wenn der Server diese Mod auch hat, speichert er deinen Verlauf und das Rezeptbuch, damit du sie an jedem Computer wiederfindest. Eingeschaltet bleibt alles nur hier.",
 	"remember_recipe_book.options.remember_tab": "Reiter merken",
 	"remember_recipe_book.tooltip.remember_tab": "Das Rezeptbuch öffnet sich auf dem Reiter, den du zuletzt offen hattest.",
 	"remember_recipe_book.options.remember_page": "Seite merken",

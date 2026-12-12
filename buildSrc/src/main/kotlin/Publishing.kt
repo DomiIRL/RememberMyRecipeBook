@@ -50,7 +50,7 @@ fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecr
         modrinth {
             accessToken.set(modrinthToken)
             projectId.set(modrinthId)
-            environment.set(ModrinthEnvironment.CLIENT_ONLY)
+            environment.set(ModrinthEnvironment.CLIENT_ONLY_SERVER_OPTIONAL)
             this.minecraftVersions.addAll(minecraftVersions)
         }
 
@@ -60,7 +60,7 @@ fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecr
             this.minecraftVersions.addAll(minecraftVersions)
             javaVersions.add(java)
             client.set(true)
-            server.set(false)
+            server.set(true)
         }
     }
 }

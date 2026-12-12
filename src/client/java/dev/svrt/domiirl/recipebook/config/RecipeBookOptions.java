@@ -21,6 +21,7 @@ public class RecipeBookOptions {
 	private static final String AUTO_OPEN_VALUES = "remember_recipe_book.auto_open.";
 
 	public static final BooleanOption PER_SERVER = new BooleanOption("per_server", true);
+	public static final BooleanOption LOCAL_ONLY = new BooleanOption("local_only", false);
 	public static final BooleanOption REMEMBER_TAB = new BooleanOption("remember_tab", true);
 	public static final BooleanOption REMEMBER_PAGE = new BooleanOption("remember_page", true);
 	public static final BooleanOption REMEMBER_SEARCH = new BooleanOption("remember_search", true);
@@ -40,7 +41,7 @@ public class RecipeBookOptions {
 	public static final EnumOption<AutoOpen> AUTO_OPEN_SMOKER = new EnumOption<>("auto_open_smoker", AUTO_OPEN_VALUES, AutoOpen.REMEMBER);
 
 	public static final List<IOption> ALL = List.of(
-			PER_SERVER, REMEMBER_TAB, REMEMBER_PAGE, REMEMBER_SEARCH, SAVE_ON_CLOSE, HISTORY_ON_REOPEN, STONECUTTER_MEMORY, LOOM_MEMORY,
+			PER_SERVER, LOCAL_ONLY, REMEMBER_TAB, REMEMBER_PAGE, REMEMBER_SEARCH, SAVE_ON_CLOSE, HISTORY_ON_REOPEN, STONECUTTER_MEMORY, LOOM_MEMORY,
 			AUTO_OPEN_INVENTORY, AUTO_OPEN_CRAFTING, AUTO_OPEN_FURNACE, AUTO_OPEN_BLAST_FURNACE, AUTO_OPEN_SMOKER
 	);
 

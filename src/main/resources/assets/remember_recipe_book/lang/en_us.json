@@ -6,6 +6,8 @@
 	"remember_recipe_book.options": "Remember my Recipe Book",
 	"remember_recipe_book.options.per_server": "Save per Server",
 	"remember_recipe_book.tooltip.per_server": "Keeps a separate history and book state for every server and singleplayer world. Turn it off to share one between all of them.",
+	"remember_recipe_book.options.local_only": "Save only on this Computer",
+	"remember_recipe_book.tooltip.local_only": "When the server has this mod too, it keeps your history and book state, so they follow you to every computer you play on. Turn this on to keep them only here.",
 	"remember_recipe_book.options.remember_tab": "Remember Tab",
 	"remember_recipe_book.tooltip.remember_tab": "Opens each recipe book on the tab you had open last.",
 	"remember_recipe_book.options.remember_page": "Remember Page",

@@ -59,7 +59,7 @@ tasks {
             // FML 12 (26.3) rejects logoFile, every older FML only knows logoFile
             "icon_key" to if (sc.current.parsed >= "26.3") "iconFile" else "logoFile",
             // FML 2 (NeoForge 20.4) still has the display test; from 20.5 a client-only dist replaces it
-            "display_test" to if (sc.current.parsed >= "1.20.5") "" else "displayTest = \"IGNORE_SERVER_VERSION\"",
+            "display_test" to if (sc.current.parsed >= "1.20.5") "" else "displayTest = \"IGNORE_ALL_VERSION\"",
         )
         inputs.properties(props)
         // NeoForge reads META-INF/mods.toml until 20.5
