@@ -23,7 +23,7 @@ def curseforge_files():
         d = get(f"https://www.curseforge.com/api/v1/mods/{CURSEFORGE_PROJECT}/files?pageIndex={page}&pageSize=50")
         names |= {f["fileName"] for f in d["data"]}
         page += 1
-        if page * 50 >= d["pagination"]["totalCount"]:
+        if page * 50 >= d["pagination"].get("totalCount", 0):
             return names
 
 
