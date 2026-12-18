@@ -39,7 +39,7 @@ stonecutter {
             }
         }
 
-        mc("26.4", "fabric", "neoforge", "forge")
+        mc("26.4.1", "fabric", "neoforge", "forge")
         mc("26.3", "fabric", "neoforge", "forge")
         mc("26.2", "fabric", "neoforge", "forge")
         mc("26.1.2", "fabric", "neoforge", "forge")
@@ -55,7 +55,7 @@ stonecutter {
         mc("1.20.1", "fabric", "forge")
         mc("1.19.2", "fabric", "forge")
         mc("1.18.2", "fabric", "forge")
-        vcsVersion = "26.4-fabric"
+        vcsVersion = "26.4.1-fabric"
     }
 }
 
